@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "lib_foot_bmi") (type "KiCad") (uri "${KIPRJMOD}/lib_foot_bmi.pretty") (options "") (descr ""))
+)
