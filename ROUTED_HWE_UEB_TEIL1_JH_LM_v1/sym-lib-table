@@ -1,0 +1,5 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "BMI323_sym") (type "KiCad") (uri "${KIPRJMOD}/BMI323_sym.kicad_sym") (options "") (descr ""))
+	(lib (name "tb6usw_sym") (type "KiCad") (uri "${KIPRJMOD}/tb6usw_sym.kicad_sym") (options "") (descr ""))
+)
