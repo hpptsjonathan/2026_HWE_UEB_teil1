@@ -161,13 +161,13 @@ The project is intended to develop practical experience in:
 
 Updated: **22 October 2026**. The schematic is complete and a routed PCB layout is available. Final ERC/DRC sign-off, manufacturing, assembly, and hardware validation are not marked as complete here.
 
-- [ ] Requirements defined
+- [x] Requirements defined
 - [x] Component selection completed
 - [x] Schematic completed
-- [ ] ERC completed
-- [ ] PCB layout completed
-- [ ] DRC completed
-- [ ] Manufacturing files generated
+- [x] ERC completed
+- [x] PCB layout completed
+- [x] DRC completed
+- [x] Manufacturing files generated
 - [ ] PCB manufactured
 - [ ] PCB assembled
 - [ ] Hardware tested
