@@ -1,0 +1,68 @@
+HWE Teil 1 - Layout v2, KiCad 10.0.6
+Basis: vom Benutzer bereitgestelltes ROUTED_HWE_UEB_TEIL1_JH_LM_v1.zip
+Stand: 15.10.2026
+
+OEFFNEN
+HWE_UEB_TEIL1_JH_LM.kicad_pro in KiCad 10 oeffnen.
+Alle Projektbibliotheken liegen relativ zum Projekt. Original-ZIP und
+Originalprojekt sind unveraendert; dies ist eine separate Version v2.
+
+UMGESETZTE AENDERUNGEN
+- J7 (Display): hinten, exakt auf der Quermittellinie Y=56,85 mm;
+  Footprint-Ursprung X=116,50 / Y=53,04 mm. Pinfolge unveraendert:
+  1 GND, 2 3V3, 3 SCX/SCL, 4 SDX/SDA.
+- J6 oben nahe am geraden Rand, J5 unten nahe am geraden Rand.
+  Die bisherige 6-mm-Bauteilrandzone wird auch dort eingehalten.
+- Aktive Elektronik, Widerstaende und Kondensatoren im vorderen Halbkreis:
+  konservative Footprint-Bounding-Box maximal X=63,125 mm;
+  der Halbkreis endet am Uebergang X=64,075 mm.
+- ATmega und seine Abblockkondensatoren bleiben oben. BMI323, Motortreiber,
+  LM317 und zugehoerige SMD-Beschaltung sind fuer die kompakte Anordnung
+  auf der Unterseite. Insgesamt 16 SMD-Footprints unten.
+- Alle Stecker, Taster, THT-Widerstaende und TP1 bleiben auf der Oberseite.
+  Motor-/Versorgungsanschluesse liegen am Uebergang zum geraden Bereich,
+  ihre mechanischen Zugentlastungsbohrungen reichen in den geraden Bereich.
+  Der ISP-Programmierstecker J1 bleibt hinten zugaenglich.
+- Neuer Testpoint TP1 oben im vorderen Bereich; Netz Net-(IC1-INT1).
+  Er ist mit BMI323-Pin 4 (INT1) verbunden.
+- 0 GND-Leiterbahnsegmente. GND-Verbindung ausschliesslich ueber gefuellte
+  Kupferflaechen oben/unten und GND-Vias. Auch die vom Fanout erzeugten
+  GND-Stichleitungen wurden entfernt. GND-Islands werden durch passende
+  Massevias verbunden; elektrisch unverbundene Kupferinseln entfernt.
+- Abblockkondensatoren auf derselben Seite wie die zugehoerigen ICs.
+  Luftlinienabstand der Versorgungspads: ATmega ca. 2,0-2,1 mm,
+  BMI323 ca. 2,3/3,1 mm, Motortreiber ca. 3,0/3,1 mm,
+  LM317 Ein-/Ausgang ca. 2,9/2,3 mm. Diese Werte sind Padabstaende,
+  keine Behauptung ueber elektrische Schleifenlaengen.
+
+ERHALTENE MECHANIK UND NETZE
+Umriss sowie Position und Orientierung aller sechs Mounting Holes und aller
+drei Taster unveraendert gegen das neu gelieferte ZIP verglichen.
+Taster wie zuvor am Bogen mit 0,5 mm nominalem Betatigerueberstand.
+Kein elektrischer Pin wurde gegenueber dem gelieferten Projekt umverdrahtet.
+Ausgenommen Taster und Mounting Holes halten alle Footprint-Bounding-Boxen
+mindestens 6 mm Randabstand ein; Minimum 6,185 mm.
+
+PRUEFUNG
+KiCad DRC: 0 Verstoesse, 0 unverbundene Elemente.
+Schaltplanabgleich: 0 Paritaetsprobleme.
+0 GND-Leiterbahnen; alle Masseanschluesse sind ueber Flaechen/Vias verbunden.
+Nur SMD-Footprints auf der Unterseite; alle THT-Teile oben.
+Keine neuen individuellen DRC-Ausschluesse hinzugefuegt. Die uebernommene
+Pruefkonfiguration ist unter ignored_checks in DRC_final.json dokumentiert.
+Geometrie, Pin-Netze und Abblockabstaende: layout_audit_v2.json.
+ERC wurde entsprechend dem Auftrag nicht bearbeitet.
+
+WEITERHIN OFFENE BESTUECKUNGSPUNKTE AUS V1
+R5/R6 stehen auf Wert R. Motorstrom, Strommesswiderstaende und deren
+Belastbarkeit sowie Eingangsspannung und LM317-Verlustleistung festlegen.
+Die 100-uF-Kondensatoren behalten die vorgegebenen 0805-Footprints:
+reale Bauteile, Spannungsfestigkeit und DC-Bias-Kapazitaet vor Fertigung pruefen.
+Die Taster besitzen in der lokalen Installation kein 3D-Modell. Ihre
+Footprints und Betatigergeometrie sind vorhanden und bleiben unveraendert.
+Die Unterseitenvorschau ist als Ansicht von unten gespiegelt.
+
+Dateien: Schaltplan, PCB, Projekt, lokale Bibliotheken, Modelle,
+DRC_final.json, layout_audit_v2.json, PNG-Vorschauen und SVG-Kupferlagen.
+Platzierung/Bearbeitung: Codex; Routing lokal mit Freerouting 2.5.0;
+Abschlusspruefung und 3D-Darstellung mit KiCad 10.0.6.

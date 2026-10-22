@@ -1,0 +1,496 @@
+{
+  "kicad_version": "10.0.6",
+  "footprint_count": 41,
+  "outline_unchanged": true,
+  "mounting_holes": {
+    "H4": {
+      "position": [
+        64.075,
+        85.85
+      ],
+      "unchanged": true
+    },
+    "H5": {
+      "position": [
+        36.063,
+        49.344
+      ],
+      "unchanged": true
+    },
+    "H6": {
+      "position": [
+        36.063,
+        64.356
+      ],
+      "unchanged": true
+    },
+    "H3": {
+      "position": [
+        122.075,
+        85.85
+      ],
+      "unchanged": true
+    },
+    "H1": {
+      "position": [
+        64.075,
+        27.85
+      ],
+      "unchanged": true
+    },
+    "H2": {
+      "position": [
+        122.075,
+        27.85
+      ],
+      "unchanged": true
+    }
+  },
+  "placements": [
+    {
+      "reference": "R8",
+      "position": [
+        61.5,
+        42.0
+      ],
+      "bounding_box_edge_clearance_mm": 15.606433,
+      "passes_6mm": true
+    },
+    {
+      "reference": "J2",
+      "position": [
+        99.0,
+        69.0
+      ],
+      "bounding_box_edge_clearance_mm": 12.8,
+      "passes_6mm": true
+    },
+    {
+      "reference": "C2",
+      "position": [
+        92.2,
+        58.0
+      ],
+      "bounding_box_edge_clearance_mm": 29.845,
+      "passes_6mm": true
+    },
+    {
+      "reference": "U1",
+      "position": [
+        63.0,
+        56.0
+      ],
+      "bounding_box_edge_clearance_mm": 23.318806,
+      "passes_6mm": true
+    },
+    {
+      "reference": "C3",
+      "position": [
+        70.0,
+        55.6
+      ],
+      "bounding_box_edge_clearance_mm": 29.745,
+      "passes_6mm": true
+    },
+    {
+      "reference": "J3",
+      "position": [
+        84.0,
+        78.0
+      ],
+      "bounding_box_edge_clearance_mm": 9.525,
+      "passes_6mm": true
+    },
+    {
+      "reference": "C_at1",
+      "position": [
+        56.0,
+        55.6
+      ],
+      "bounding_box_edge_clearance_mm": 21.943906,
+      "passes_6mm": true
+    },
+    {
+      "reference": "C_bmi2",
+      "position": [
+        64.4,
+        46.75
+      ],
+      "bounding_box_edge_clearance_mm": 20.807099,
+      "passes_6mm": true
+    },
+    {
+      "reference": "J1",
+      "position": [
+        77.0,
+        48.0
+      ],
+      "bounding_box_edge_clearance_mm": 21.355,
+      "passes_6mm": true
+    },
+    {
+      "reference": "C_brücke1",
+      "position": [
+        67.9,
+        74.9
+      ],
+      "bounding_box_edge_clearance_mm": 12.225,
+      "passes_6mm": true
+    },
+    {
+      "reference": "C1",
+      "position": [
+        92.2,
+        55.7
+      ],
+      "bounding_box_edge_clearance_mm": 29.845,
+      "passes_6mm": true
+    },
+    {
+      "reference": "R2",
+      "position": [
+        86.0,
+        64.0
+      ],
+      "bounding_box_edge_clearance_mm": 23.875,
+      "passes_6mm": true
+    },
+    {
+      "reference": "R6",
+      "position": [
+        77.0,
+        74.0
+      ],
+      "bounding_box_edge_clearance_mm": 13.775,
+      "passes_6mm": true
+    },
+    {
+      "reference": "U3",
+      "position": [
+        72.0,
+        40.0
+      ],
+      "bounding_box_edge_clearance_mm": 11.875,
+      "passes_6mm": true
+    },
+    {
+      "reference": "C_bmi1",
+      "position": [
+        58.55,
+        49.3
+      ],
+      "bounding_box_edge_clearance_mm": 20.786146,
+      "passes_6mm": true
+    },
+    {
+      "reference": "R4",
+      "position": [
+        62.6,
+        49.6
+      ],
+      "bounding_box_edge_clearance_mm": 23.181665,
+      "passes_6mm": true
+    },
+    {
+      "reference": "R3",
+      "position": [
+        82.3,
+        64.0
+      ],
+      "bounding_box_edge_clearance_mm": 23.875,
+      "passes_6mm": true
+    },
+    {
+      "reference": "C_brücke2",
+      "position": [
+        76.1,
+        38.1
+      ],
+      "bounding_box_edge_clearance_mm": 11.525,
+      "passes_6mm": true
+    },
+    {
+      "reference": "U4",
+      "position": [
+        86.0,
+        58.0
+      ],
+      "bounding_box_edge_clearance_mm": 27.15,
+      "passes_6mm": true
+    },
+    {
+      "reference": "C_brücke_treiber1",
+      "position": [
+        65.0,
+        74.9
+      ],
+      "bounding_box_edge_clearance_mm": 12.224838,
+      "passes_6mm": true
+    },
+    {
+      "reference": "J7",
+      "position": [
+        56.0,
+        64.0
+      ],
+      "bounding_box_edge_clearance_mm": 18.679718,
+      "passes_6mm": true
+    },
+    {
+      "reference": "R1",
+      "position": [
+        46.0,
+        54.0
+      ],
+      "bounding_box_edge_clearance_mm": 10.880778,
+      "passes_6mm": true
+    },
+    {
+      "reference": "C_at2",
+      "position": [
+        56.0,
+        58.0
+      ],
+      "bounding_box_edge_clearance_mm": 21.965857,
+      "passes_6mm": true
+    },
+    {
+      "reference": "J6",
+      "position": [
+        103.0,
+        38.0
+      ],
+      "bounding_box_edge_clearance_mm": 8.96,
+      "passes_6mm": true
+    },
+    {
+      "reference": "J4",
+      "position": [
+        84.0,
+        36.0
+      ],
+      "bounding_box_edge_clearance_mm": 6.225,
+      "passes_6mm": true
+    },
+    {
+      "reference": "IC1",
+      "position": [
+        60.0,
+        46.0
+      ],
+      "bounding_box_edge_clearance_mm": 17.275424,
+      "passes_6mm": true
+    },
+    {
+      "reference": "C_at3",
+      "position": [
+        70.0,
+        58.0
+      ],
+      "bounding_box_edge_clearance_mm": 29.845,
+      "passes_6mm": true
+    },
+    {
+      "reference": "C_brücke_treiber2",
+      "position": [
+        79.0,
+        38.1
+      ],
+      "bounding_box_edge_clearance_mm": 11.525,
+      "passes_6mm": true
+    },
+    {
+      "reference": "R7",
+      "position": [
+        58.0,
+        42.0
+      ],
+      "bounding_box_edge_clearance_mm": 14.36597,
+      "passes_6mm": true
+    },
+    {
+      "reference": "U2",
+      "position": [
+        72.0,
+        73.0
+      ],
+      "bounding_box_edge_clearance_mm": 12.575,
+      "passes_6mm": true
+    },
+    {
+      "reference": "J5",
+      "position": [
+        100.0,
+        50.0
+      ],
+      "bounding_box_edge_clearance_mm": 14.51,
+      "passes_6mm": true
+    },
+    {
+      "reference": "R5",
+      "position": [
+        67.0,
+        36.0
+      ],
+      "bounding_box_edge_clearance_mm": 10.075,
+      "passes_6mm": true
+    }
+  ],
+  "pin_net_changes": [],
+  "zones": [
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "filled": true
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "filled": true
+    }
+  ],
+  "track_and_via_count": 475,
+  "track_widths_by_net": {
+    "/3V3": [
+      0.15,
+      0.2
+    ],
+    "/SCX": [
+      0.2
+    ],
+    "/Vcc": [
+      0.375,
+      0.5
+    ],
+    "GND": [
+      0.15,
+      0.2,
+      0.7
+    ],
+    "/CE": [
+      0.15,
+      0.2
+    ],
+    "/Links 1": [
+      0.2
+    ],
+    "/Links 2": [
+      0.15,
+      0.2
+    ],
+    "/Rechts 1": [
+      0.2
+    ],
+    "/Rechts 2": [
+      0.2
+    ],
+    "/Mosi": [
+      0.15,
+      0.2
+    ],
+    "/Miso": [
+      0.15,
+      0.2
+    ],
+    "/SCK": [
+      0.2
+    ],
+    "Net-(U1-AREF)": [
+      0.15,
+      0.2
+    ],
+    "/Taster_links": [
+      0.15,
+      0.2
+    ],
+    "/Taster_mitte": [
+      0.2
+    ],
+    "/Taster_rechts": [
+      0.15,
+      0.2
+    ],
+    "/SDX": [
+      0.15,
+      0.2
+    ],
+    "/Reset": [
+      0.2
+    ],
+    "/rx": [
+      0.15,
+      0.2
+    ],
+    "/tx": [
+      0.15,
+      0.2
+    ],
+    "/CSN": [
+      0.2
+    ],
+    "Net-(J3-Pin_1)": [
+      0.5
+    ],
+    "Net-(J3-Pin_2)": [
+      0.5
+    ],
+    "Net-(U4-ADJ)": [
+      0.2
+    ],
+    "Net-(U2-RS)": [
+      0.5
+    ],
+    "Net-(J4-Pin_1)": [
+      0.5
+    ],
+    "Net-(U3-RS)": [
+      0.5
+    ],
+    "Net-(J4-Pin_2)": [
+      0.5
+    ]
+  },
+  "min_component_edge_clearance_mm": 6.225,
+  "drc": {
+    "violations": 0,
+    "unconnected_items": 0
+  },
+  "switches": {
+    "SW1": {
+      "position": [
+        52.8486,
+        80.7948
+      ],
+      "orientation_degrees": 150.0,
+      "actuator_tip": [
+        47.82504284148501,
+        84.9958562332743
+      ],
+      "tip_radial_overhang_mm": 0.500005
+    },
+    "SW2": {
+      "position": [
+        37.725,
+        59.1
+      ],
+      "orientation_degrees": 90.0,
+      "actuator_tip": [
+        31.575000000000003,
+        56.85
+      ],
+      "tip_radial_overhang_mm": 0.5
+    },
+    "SW3": {
+      "position": [
+        48.9514,
+        35.1552
+      ],
+      "orientation_degrees": 30.0,
+      "actuator_tip": [
+        47.824957158514984,
+        28.704143766725704
+      ],
+      "tip_radial_overhang_mm": 0.500048
+    }
+  }
+}
