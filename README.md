@@ -10,7 +10,7 @@ This project focuses on the design and development of a custom mobile robot plat
 
 The project is based on the Hardware Development Part 1 course by Semiversus:
 
-[Semiversus Project](https://www.semiversus.com/hwe/teil1_und_teil2/uebersicht.html)
+[Semiversus Project](https://www.semiversus.com/hwe/teil1/uebersicht.html)
 
 ## Objectives
 
@@ -26,8 +26,8 @@ The main objectives of the project are to:
 
 ## Team
 
-- **Team Member 1:** [Name]
-- **Team Member 2:** [Name]
+- Jonathan Hosp
+- Leander Mathies
 
 ## System Architecture
 
@@ -35,9 +35,9 @@ The robot is built around an **ATmega328P microcontroller**, which serves as the
 
 Two independent **Toshiba TB67H450AFNG H-bridge motor drivers** control the DC motors. This allows each motor to operate independently in both directions and enables speed control through PWM.
 
-A **Bosch BMI323 inertial sensor** provides acceleration and motion data. Additional user interaction is provided through three push buttons.
+A **Bosch BMI323 inertial sensor** provides acceleration and motion data. The BMI323 communicates with the microcontroller over I²C. Three front-facing push buttons serve as contact sensors for detecting obstacles.
 
-Programming and debugging access is implemented through a **6-pin ISP interface**.
+Microcontroller programming is implemented through a **6-pin ISP interface**. Additional connectors provide UART, SPI/radio expansion, and an optional I²C OLED display. The logic supply is 3.3 V.
 
 ## Main Components
 
@@ -73,27 +73,54 @@ The project follows a structured hardware development workflow:
 14. Integrate the complete robot
 15. Validate the final system
 
+## Schematic and PCB
+
+**The schematic is completed.** The current PCB design includes routing on both copper layers, GND copper zones, and component placement concentrated toward the semicircular front. SMD components are placed on both sides; connectors and buttons remain on top.
+
+The three contact buttons follow the front contour. Six M3 mounting holes define the mechanical attachment points. Decoupling and bulk capacitors are located near the circuits they supply. The display connector is positioned centrally toward the rear.
+
+[Open the schematic online](https://hwe-schaltplan-jh-lm-20261021.spicysugar3.chatgpt.site/)
+
+The **SCHALTPLAN** QR code on the PCB links to this page.
+
+### Connectors
+
+| Connector | Function | Pin assignment |
+| --- | --- | --- |
+| J1 | AVR ISP | 1 MISO · 2 3V3 · 3 SCK · 4 MOSI · 5 RST · 6 GND |
+| J2 | Power input | 1 V+ · 2 GND |
+| J3 | Left DC motor | OUT1 / OUT2 |
+| J4 | Right DC motor | OUT1 / OUT2 |
+| J5 | UART | 1 GND · 2 3V3 · 3 V+ · 4 RX · 5 TX |
+| J6 | SPI / radio expansion | 1 3V3 · 2 GND · 3 MOSI · 4 MISO · 5 V+ · 6 CE · 7 CSN · 8 SCK |
+| J7 | Optional I²C OLED | 1 GND · 2 3V3 · 3 SCL · 4 SDA |
+
+UART RX and TX are named from the microcontroller's perspective. V+ denotes the input supply rail; it is separate from the regulated 3.3 V rail.
+
 ## Repository Structure
 
 ```text
 /
 ├── README.md
-├── schematic/
-├── pcb/
-├── datasheets/
-├── documentation/
-├── images/
-├── software/
-└── manufacturing/
+├── HWE_Teil1_Hosp_Mathies_kicad/
+│   ├── HWE_UEB_TEIL1_JH_LM.kicad_pro
+│   ├── HWE_UEB_TEIL1_JH_LM.kicad_sch
+│   ├── HWE_UEB_TEIL1_JH_LM.kicad_pcb
+│   ├── footprints/
+│   └── models/
+└── Frame_3D/
+    ├── frame.FCStd
+    ├── frame.step
+    └── frame.stl
 ```
 
-The structure may be extended as the project develops.
+Open `HWE_Teil1_Hosp_Mathies_kicad/HWE_UEB_TEIL1_JH_LM.kicad_pro` in **KiCad 10.0**. Custom symbols, footprint libraries, and component models are included in the project folder.
 
 ## Tools and Technologies
 
 ### Hardware Development
 
-- KiCad
+- KiCad 10.0
 - Schematic capture
 - PCB layout
 - Electrical Rules Check
@@ -104,7 +131,7 @@ The structure may be extended as the project develops.
 - ATmega328P
 - AVR architecture
 - PWM motor control
-- SPI and digital interfaces
+- I²C, SPI, UART, and digital interfaces
 - Embedded C/C++
 
 ### Collaboration
@@ -132,9 +159,11 @@ The project is intended to develop practical experience in:
 
 ## Project Status
 
+Updated: **22 October 2026**. The schematic is complete and a routed PCB layout is available. Final ERC/DRC sign-off, manufacturing, assembly, and hardware validation are not marked as complete here.
+
 - [ ] Requirements defined
-- [ ] Component selection completed
-- [ ] Schematic completed
+- [x] Component selection completed
+- [x] Schematic completed
 - [ ] ERC completed
 - [ ] PCB layout completed
 - [ ] DRC completed
