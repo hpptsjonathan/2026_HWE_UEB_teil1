@@ -10,7 +10,7 @@ This project focuses on the design and development of a custom mobile robot plat
 
 The project is based on the Hardware Development Part 1 course by Semiversus:
 
-[Semiversus Project](https://www.semiversus.com/hwe/teil1/uebersicht.html)
+[Semiversus Project](https://www.semiversus.com/hwe/teil1_und_teil2/uebersicht.html)
 
 ## Objectives
 
@@ -203,4 +203,4 @@ Possible extensions of the platform include:
 
 Semiversus, Hardware Development Part 1:
 
-https://www.semiversus.com/hwe/teil1/uebersicht.html
+https://www.semiversus.com/hwe/teil1_und_teil2/uebersicht.html
