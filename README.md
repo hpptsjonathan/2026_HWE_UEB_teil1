@@ -159,7 +159,7 @@ The project is intended to develop practical experience in:
 
 ## Project Status
 
-Updated: **22 October 2026**. The schematic is complete and a routed PCB layout is available. Final ERC/DRC sign-off, manufacturing, assembly, and hardware validation are not marked as complete here.
+Updated: **26 November 2026**. The custom PCB has been manufactured and populated, and the physical robot assembly is complete. Commissioning is now starting. Electrical functionality and final system validation have not yet been confirmed.
 
 - [x] Requirements defined
 - [x] Component selection completed
@@ -168,14 +168,25 @@ Updated: **22 October 2026**. The schematic is complete and a routed PCB layout 
 - [x] PCB layout completed
 - [x] DRC completed
 - [x] Manufacturing files generated
-- [ ] PCB manufactured
-- [ ] PCB assembled
+- [x] PCB manufactured
+- [x] PCB assembled
+- [x] Physical robot assembly completed
+- [x] BMI323 soldering rework completed
+- [x] Commissioning started
 - [ ] Hardware tested
 - [ ] Firmware implemented
 - [ ] Motors tested
 - [ ] Sensor tested
 - [ ] Complete system integrated
 - [ ] Final validation completed
+
+### Assembly and Commissioning Log
+
+**26 November 2026**
+
+The robot has been fully assembled using the custom PCB. During assembly inspection, the Bosch BMI323 inertial sensor was found to be soldered at an angle. The component was reworked using a hot-air rework station. This was the only soldering defect identified by the team so far.
+
+The next phase is electrical commissioning and functional testing of the hardware. The electrical functionality of the reworked sensor has not yet been verified. Measurement results, any additional faults, and corrective actions will be documented as testing progresses.
 
 ## Documentation Strategy
 
