@@ -31,7 +31,7 @@ The main objectives of the project are to:
 
 ## System Architecture
 
-The robot is built around an **ATmega328P microcontroller**, which serves as the central control unit.
+The robot was designed around an **ATmega328P microcontroller**. During commissioning on 26 November 2026, the installed device was identified via ISP as an **ATmega328PB** (signature `0x1E9516`). Firmware must target the installed device; the original schematic and PCB design remain unchanged.
 
 Two independent **Toshiba TB67H450AFNG H-bridge motor drivers** control the DC motors. This allows each motor to operate independently in both directions and enables speed control through PWM.
 
@@ -43,7 +43,7 @@ Microcontroller programming is implemented through a **6-pin ISP interface**. Ad
 
 The base system includes:
 
-- ATmega328P microcontroller
+- ATmega328PB microcontroller (installed; original design specified ATmega328P)
 - Bosch BMI323 motion sensor
 - 2 × Toshiba TB67H450AFNG motor drivers
 - 2 × DC motors
@@ -128,7 +128,7 @@ Open `HWE_Teil1_Hosp_Mathies_kicad/HWE_UEB_TEIL1_JH_LM.kicad_pro` in **KiCad 10.
 
 ### Embedded Systems
 
-- ATmega328P
+- ATmega328PB (installed)
 - AVR architecture
 - PWM motor control
 - I²C, SPI, UART, and digital interfaces
@@ -159,7 +159,7 @@ The project is intended to develop practical experience in:
 
 ## Project Status
 
-Updated: **26 November 2026**. The custom PCB has been manufactured and populated, and the physical robot assembly is complete. Commissioning is now starting. Electrical functionality and final system validation have not yet been confirmed.
+Updated: **26 November 2026**. The custom PCB has been manufactured and populated, and the physical robot assembly is complete. Commissioning is in progress. Initial supply measurements and ISP device identification have been completed. Flash programming, peripheral functionality and final system validation remain unverified.
 
 - [x] Requirements defined
 - [x] Component selection completed
@@ -174,7 +174,7 @@ Updated: **26 November 2026**. The custom PCB has been manufactured and populate
 - [x] BMI323 soldering rework completed
 - [x] Commissioning started
 - [x] Initial supply voltage and resistance checks completed
-- [ ] ISP communication verified
+- [x] ISP communication verified (device signature read successfully)
 - [ ] Hardware tested
 - [ ] Firmware implemented
 - [ ] Motors tested
@@ -201,7 +201,21 @@ The electrical functionality of the reworked sensor has not yet been verified. M
 
 The input voltage and current were read from an Agilent E3631A bench power supply operating in constant-voltage mode. The regulator output was measured using a UNI-T UT139C digital multimeter. The initial supply checks support proceeding to the first ISP communication test. Regulation under motor load and full system functionality remain unverified.
 
-Next step: connect a 3.3 V-compatible ISP programmer to J1 and read the ATmega328P device signature before programming or changing fuse settings.
+#### ISP commissioning (26 November 2026)
+
+| Parameter | Result |
+| --- | --- |
+| Programmer | myAVR mySmartUSB light |
+| Programmer firmware | 1.20.1949, STK500 compatible |
+| Voltage setting | 3.3 V mode (ProgTool displays 3 V) |
+| Target supply | External lab supply; programmer supply during programming disabled |
+| Software | Microchip Studio; AVRDUDESS 2.20 / AVRDUDE 8.1 |
+| Protocol and port | `stk500v2`, `COM11`, 115200 baud |
+| Detected device signature | `0x1E9516` |
+| Installed MCU | ATmega328PB |
+| ISP identification | Successful |
+
+The initial ATmega328P selection did not match the installed controller. After enabling the ATmega328PB entry in AVRDUDESS, the detection tool reported `Detected 1e9516 = ATmega328PB`. Flash writing and verification have not yet been performed. Next: read the existing fuse values without modifying them, select the ATmega328PB as the firmware target in Microchip Studio, and check the PCB pin assignments against the installed MCU before configuring GPIO outputs.
 
 ## Documentation Strategy
 
