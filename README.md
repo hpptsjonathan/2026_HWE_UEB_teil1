@@ -173,6 +173,8 @@ Updated: **26 November 2026**. The custom PCB has been manufactured and populate
 - [x] Physical robot assembly completed
 - [x] BMI323 soldering rework completed
 - [x] Commissioning started
+- [x] Initial supply voltage and resistance checks completed
+- [ ] ISP communication verified
 - [ ] Hardware tested
 - [ ] Firmware implemented
 - [ ] Motors tested
@@ -186,7 +188,20 @@ Updated: **26 November 2026**. The custom PCB has been manufactured and populate
 
 The robot has been fully assembled using the custom PCB. During assembly inspection, the Bosch BMI323 inertial sensor was found to be soldered at an angle. The component was reworked using a hot-air rework station. This was the only soldering defect identified by the team so far.
 
-The next phase is electrical commissioning and functional testing of the hardware. The electrical functionality of the reworked sensor has not yet been verified. Measurement results, any additional faults, and corrective actions will be documented as testing progresses.
+The electrical functionality of the reworked sensor has not yet been verified. Measurement results, any additional faults, and corrective actions will be documented as testing progresses.
+
+#### Initial electrical measurements (26 November 2026)
+
+| Measurement | Result | Assessment |
+| --- | ---: | --- |
+| VCC to GND resistance (reported) | 5.6 MΩ | No indication of a direct short circuit |
+| Input supply voltage | 5.001 V | Nominal 5 V supply |
+| LM317 output voltage | 3.306 V | 6 mV above nominal 3.3 V |
+| Input current | 13 mA | Initial powered condition |
+
+The input voltage and current were read from an Agilent E3631A bench power supply operating in constant-voltage mode. The regulator output was measured using a UNI-T UT139C digital multimeter. The initial supply checks support proceeding to the first ISP communication test. Regulation under motor load and full system functionality remain unverified.
+
+Next step: connect a 3.3 V-compatible ISP programmer to J1 and read the ATmega328P device signature before programming or changing fuse settings.
 
 ## Documentation Strategy
 
