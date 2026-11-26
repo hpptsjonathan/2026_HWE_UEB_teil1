@@ -31,7 +31,7 @@ The main objectives of the project are to:
 
 ## System Architecture
 
-The robot was designed around an **ATmega328P microcontroller**. During commissioning on 26 November 2026, the installed device was identified via ISP as an **ATmega328PB** (signature `0x1E9516`). Firmware must target the installed device; the original schematic and PCB design remain unchanged.
+The central control unit is an **ATmega328PB microcontroller** in a TQFP-32 package. Its identity was confirmed on 26 November 2026 by both the physical chip marking and the ISP device signature `0x1E9516`. The original KiCad design specifies an ATmega328P-A at U1. Firmware must target the actual ATmega328PB and respect the existing PCB connections.
 
 Two independent **Toshiba TB67H450AFNG H-bridge motor drivers** control the DC motors. This allows each motor to operate independently in both directions and enables speed control through PWM.
 
@@ -82,6 +82,25 @@ The three contact buttons follow the front contour. Six M3 mounting holes define
 [Open the schematic online](https://hwe-schaltplan-jh-lm-20261021.spicysugar3.chatgpt.site/)
 
 The **SCHALTPLAN** QR code on the PCB links to this page.
+
+### Installed MCU compatibility
+
+The manufactured PCB was designed for the ATmega328P-A (U1). The installed ATmega328PB has four additional Port E functions. The following connections were checked against the U1 footprint in the versioned KiCad PCB on `main` and Microchip's AT15007 application note.
+
+| U1 pad | Original ATmega328P function | Installed ATmega328PB function | PCB connection |
+| --- | --- | --- | --- |
+| 3 | GND | PE0 / ACO | GND |
+| 4 | VCC | VCC | /3V3 |
+| 5 | GND | GND | GND |
+| 6 | VCC | PE1 | /3V3 |
+| 19 | ADC6 | ADC6 / PE2 | Unconnected |
+| 22 | ADC7 | ADC7 / PE3 | Unconnected |
+
+**Firmware constraint:** Keep PE0 and PE1 configured as high-impedance inputs with internal pull-ups disabled. Do not enable peripheral functions that drive these pins, because PE0 is connected directly to GND and PE1 to the 3.3 V rail. The remaining supply connections at pads 4 and 5 are present in the PCB design. This is a design-file comparison, not a complete electrical validation of the assembled board.
+
+[Microchip AT15007: pin functionality differences](https://onlinedocs.microchip.com/oxy/GUID-CBDC1838-0100-4F26-A45A-134958193C3B-en-US-4/GUID-6BC8A676-2600-40D5-8552-5A9F6B50C7DF.html)
+
+The original schematic and PCB files are preserved to maintain an accurate record of the manufactured revision.
 
 ### Connectors
 
@@ -215,7 +234,7 @@ The input voltage and current were read from an Agilent E3631A bench power suppl
 | Installed MCU | ATmega328PB |
 | ISP identification | Successful |
 
-The initial ATmega328P selection did not match the installed controller. After enabling the ATmega328PB entry in AVRDUDESS, the detection tool reported `Detected 1e9516 = ATmega328PB`. Flash writing and verification have not yet been performed. Next: read the existing fuse values without modifying them, select the ATmega328PB as the firmware target in Microchip Studio, and check the PCB pin assignments against the installed MCU before configuring GPIO outputs.
+The initial ATmega328P selection did not match the installed controller. A close-up photograph of U1 subsequently confirmed the ATmega328PB package marking. After enabling the ATmega328PB entry in AVRDUDESS, the detection tool reported `Detected 1e9516 = ATmega328PB`. Flash writing and verification have not yet been performed. Next: read the existing fuse values without modifying them, select the ATmega328PB as the firmware target in Microchip Studio, and observe the Port E restrictions documented in the installed MCU compatibility section before configuring GPIO outputs.
 
 ## Documentation Strategy
 
