@@ -194,6 +194,7 @@ Updated: **26 November 2026**. The custom PCB has been manufactured and populate
 - [x] Commissioning started
 - [x] Initial supply voltage and resistance checks completed
 - [x] ISP communication verified (device signature read successfully)
+- [x] Existing fuse configuration read successfully
 - [ ] Hardware tested
 - [ ] Firmware implemented
 - [ ] Motors tested
@@ -234,7 +235,17 @@ The input voltage and current were read from an Agilent E3631A bench power suppl
 | Installed MCU | ATmega328PB |
 | ISP identification | Successful |
 
-The initial ATmega328P selection did not match the installed controller. A close-up photograph of U1 subsequently confirmed the ATmega328PB package marking. After enabling the ATmega328PB entry in AVRDUDESS, the detection tool reported `Detected 1e9516 = ATmega328PB`. Flash writing and verification have not yet been performed. Next: read the existing fuse values without modifying them, select the ATmega328PB as the firmware target in Microchip Studio, and observe the Port E restrictions documented in the installed MCU compatibility section before configuring GPIO outputs.
+The initial ATmega328P selection did not match the installed controller. A close-up photograph of U1 subsequently confirmed the ATmega328PB package marking. After enabling the ATmega328PB entry in AVRDUDESS, the detection tool reported `Detected 1e9516 = ATmega328PB`. Flash writing and verification have not yet been performed. A subsequent fuse-read attempt timed out and returned a zero signature because the external lab supply had been switched off. After restoring power, all three fuse bytes were read successfully without changing them.
+
+| Fuse | Read value |
+| --- | --- |
+| Low | `0x62` |
+| High | `0xD9` |
+| Extended | `0xF7` |
+
+The low fuse selects the internal calibrated 8 MHz RC oscillator with CKDIV8 enabled, giving a nominal 1 MHz CPU clock after reset. Use `F_CPU=1000000UL` for initial firmware unless the clock prescaler is explicitly changed. ISP remains enabled. No fuse writes have been performed during this commissioning step.
+
+Next: select the ATmega328PB as the compiler and programming target, observe the documented Port E restrictions, and build a minimal firmware test.
 
 ## Documentation Strategy
 
