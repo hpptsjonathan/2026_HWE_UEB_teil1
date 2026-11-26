@@ -178,7 +178,7 @@ The project is intended to develop practical experience in:
 
 ## Project Status
 
-Updated: **26 November 2026**. The custom PCB has been manufactured and populated, and the physical robot assembly is complete. Commissioning is in progress. Initial supply measurements and ISP device identification have been completed. Flash programming, peripheral functionality and final system validation remain unverified.
+Updated: **26 November 2026**. The custom PCB has been manufactured and populated, and the physical robot assembly is complete. Commissioning is in progress. Initial supply measurements, ISP device identification, fuse readout and the first firmware execution test have been completed. GPIO operation at PD1 has been demonstrated. Full peripheral functionality and final system validation remain unverified.
 
 - [x] Requirements defined
 - [x] Component selection completed
@@ -195,6 +195,8 @@ Updated: **26 November 2026**. The custom PCB has been manufactured and populate
 - [x] Initial supply voltage and resistance checks completed
 - [x] ISP communication verified (device signature read successfully)
 - [x] Existing fuse configuration read successfully
+- [x] First test firmware transferred and executed
+- [x] Initial GPIO function test passed (PD1)
 - [ ] Hardware tested
 - [ ] Firmware implemented
 - [ ] Motors tested
@@ -235,7 +237,7 @@ The input voltage and current were read from an Agilent E3631A bench power suppl
 | Installed MCU | ATmega328PB |
 | ISP identification | Successful |
 
-The initial ATmega328P selection did not match the installed controller. A close-up photograph of U1 subsequently confirmed the ATmega328PB package marking. After enabling the ATmega328PB entry in AVRDUDESS, the detection tool reported `Detected 1e9516 = ATmega328PB`. Flash writing and verification have not yet been performed. A subsequent fuse-read attempt timed out and returned a zero signature because the external lab supply had been switched off. After restoring power, all three fuse bytes were read successfully without changing them.
+The initial ATmega328P selection did not match the installed controller. A close-up photograph of U1 subsequently confirmed the ATmega328PB package marking. After enabling the ATmega328PB entry in AVRDUDESS, the detection tool reported `Detected 1e9516 = ATmega328PB`. At the time of initial identification, flash writing had not yet been performed. A subsequent fuse-read attempt timed out and returned a zero signature because the external lab supply had been switched off. After restoring power, all three fuse bytes were read successfully without changing them.
 
 | Fuse | Read value |
 | --- | --- |
@@ -245,7 +247,24 @@ The initial ATmega328P selection did not match the installed controller. A close
 
 The low fuse selects the internal calibrated 8 MHz RC oscillator with CKDIV8 enabled, giving a nominal 1 MHz CPU clock after reset. Use `F_CPU=1000000UL` for initial firmware unless the clock prescaler is explicitly changed. ISP remains enabled. No fuse writes have been performed during this commissioning step.
 
-Next: select the ATmega328PB as the compiler and programming target, observe the documented Port E restrictions, and build a minimal firmware test.
+#### First firmware execution and GPIO test (26 November 2026)
+
+The Microchip Studio project was changed to the ATmega328PB target. A minimal AVR C test program was built successfully and transferred to the installed controller using AVRDUDESS. The selected HEX file contained 268 bytes according to AVRDUDESS. The program uses the nominal 1 MHz CPU clock, initializes `DDRE` and `PORTE` to zero, and alternates PD1 between HIGH and LOW with a 2000 ms delay in each state. PE0 and PE1 remain inputs without internal pull-ups; no peripheral functions that drive these pins are enabled.
+
+| Test parameter | Expected | Observed / assessment |
+| --- | --- | --- |
+| Test output | PD1 (J5 pin 5, TX), referenced to GND (J5 pin 1) | GPIO test output |
+| LOW level | 0 V | 0 V (reported) |
+| HIGH level | Approximately 3.3 V | 3.3 V (reported) |
+| State duration | 2 s | Approximately 2 s (reported) |
+| Period | 4 s nominal | Not measured precisely |
+| Frequency | 0.25 Hz nominal | Not measured precisely |
+| Measurement method | Digital multimeter or oscilloscope | Digital multimeter |
+| Functional result | Alternating output levels | PASS |
+
+The team confirmed the expected alternating voltage levels using a multimeter. No oscilloscope capture or precise timing measurement was made because laboratory time was limited. The observed GPIO behavior confirms execution of the first test firmware; a separate AVRDUDE flash verification log was not provided. This test does not establish full hardware or firmware validation.
+
+Next: test the contact buttons, BMI323 communication, motor drivers and optional peripherals individually while observing the Port E restrictions. The oscilloscope may be used to characterize signal timing if required.
 
 ## Documentation Strategy
 
