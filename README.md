@@ -202,6 +202,7 @@ Updated: **3 December 2026**. The custom PCB has been manufactured and populated
 - [x] All three contact buttons functionally tested
 - [x] USART0 TX firmware flashed and verified (428 bytes)
 - [x] UART TX at 9600 baud decoded successfully, including all three button states
+- [x] UART TX additionally confirmed with the WaveForms Protocol Analyzer (Send & Receive)
 - [ ] Investigate residual 2.9 V reading at PC0 and confirm repeatability
 - [ ] UART RX tested
 - [ ] I²C bus idle voltages checked
@@ -347,7 +348,34 @@ The successful capture showed the complete idle-state message `L=0 M=0 R=0` foll
 | Centre pressed | `L=0 M=1 R=0` | PASS (team confirmation) |
 | Right pressed | `L=0 M=0 R=1` | PASS (team confirmation) |
 
-**Result:** USART0 TX and all three button inputs passed the functional test. The test confirms successful serial transmission and decoding at the configured nominal baud rate; exact baud-rate error, signal integrity margins and UART RX have not been independently measured. The local test firmware and measurement screenshots have not been added to the repository in this documentation update.
+**Result:** USART0 TX and all three button inputs passed the functional test. The test confirms successful serial transmission and decoding at the configured nominal baud rate; exact baud-rate error, signal integrity margins and UART RX have not been independently measured. The local test firmware and the Logic Analyzer capture have not been added to the repository. The subsequent Protocol Analyzer screenshot is included below.
+
+#### Protocol Analyzer confirmation (3 December 2026)
+
+The UART TX result was additionally confirmed using the **Send & Receive** tab of the WaveForms Protocol Analyzer. Unlike the initial unsuccessful Protocol Analyzer attempt, this configuration displayed the expected button-state messages continuously.
+
+| WaveForms setting | Value |
+| --- | --- |
+| Instrument | Analog Discovery 2 |
+| WaveForms version | 3.24.4 |
+| Mode | Send & Receive |
+| TX | None |
+| RX | DIO 0 |
+| RX format | Text |
+| Polarity | Standard |
+| Baud rate | 9.6 kbaud |
+| Data bits | 8 |
+| Parity | None |
+| Stop bits | 1 |
+| Ending | Line Feed |
+
+The screenshot shows the idle message `L=0 M=0 R=0` and the individual left, centre and right button events. The visible `\r` is the carriage-return character displayed in text form with Line Feed selected as the message ending. No incorrect characters are visible in this capture.
+
+![WaveForms Protocol Analyzer: successful UART TX and three contact button states](docs/images/261203_UART_Protocol_Analyzer_Hosp.png)
+
+*Figure: Actual laboratory screenshot, 3 December 2026. A monochrome PNG copy is included for technical documentation; the measurement content and image dimensions are retained.*
+
+**Result:** PASS. This provides additional visual evidence of USART0 transmission and all three contact button states. UART reception by the ATmega328PB remains untested.
 
 #### Next commissioning steps
 
