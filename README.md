@@ -61,7 +61,7 @@ RX/TX sind aus Sicht des Mikrocontrollers angegeben. V+ ist die Eingangsspannung
 | 26.11.2026 | Spannungsversorgung | Eingang 5,001 V, Ausgang LM317 3,306 V, Stromaufnahme 13 mA |
 | 26.11.2026 | ISP und Fuse-Auslesung | ATmega328PB erkannt: `0x1E9516`; L/H/E = `0x62 / 0xD9 / 0xF7`; keine Fuse-Änderung |
 | 26.11.2026 | Erste Testfirmware und GPIO PD1 | 0 V / 3,3 V wechselnd, nominal alle 2 s; Grundfunktion bestätigt |
-| 03.12.2026 | Durchgang und Tasterfunktion | Alle drei Taster funktionieren nach Nacharbeit der MCU-Lötstellen |
+| 03.12.2026 | Durchgang, Nacharbeit und Wiederholungsprüfung der Taster | Alle drei Taster funktionieren nach Nachlöten des MCU; PC0 anschließend ungedrückt mit 2,9 V gemessen |
 | 03.12.2026 | UART-Testfirmware | 428 Bytes geflasht und durch AVRDUDE verifiziert |
 | 03.12.2026 | UART-TX / WaveForms | 9600 Baud, 8N1; korrekte Dekodierung aller drei Tasterzustände mit Logic Analyzer und Protocol Analyzer |
 
@@ -111,7 +111,7 @@ Referenz: [Microchip AT15007 – Unterschiede der Pin-Funktionen](https://online
 | --- | --- |
 | BMI323 schräg verlötet | Heißluft-Nacharbeit am 26.11.; elektrische Sensorprüfung offen |
 | SW1 zeitweise ohne definierten HIGH-Pegel | Durchgangs- und Widerstandsmessung; intermittierende Lötverbindung vermutet. MCU nachgelötet, anschließend alle Taster funktionsfähig. |
-| PC0 nach Nacharbeit: 2,9 V statt etwa 3,3 V | Taster wird korrekt erkannt. Ursache, Wiederholmessung und dauerhafte Kontaktzuverlässigkeit noch offen. |
+| PC0 nach Nacharbeit: 2,9 V statt etwa 3,3 V | Wiederholungsmessung am 03.12. durchgeführt. Alle drei Taster funktionieren im anschließenden UART-Test. Die Ursache der verbleibenden Spannungsabweichung und die Langzeitstabilität sind nicht abschließend geklärt. |
 | Erste Flash-Dateiauswahl und UART-Dekodierung fehlerhaft | Richtige HWE-HEX-Datei übertragen und verifiziert; vollständige UART-Ausgabe mit Logic Analyzer und Send & Receive bestätigt. |
 | Beidseitige SMD-Bestückung | Layout enthält 6 SMD-Footprints auf F.Cu und 16 auf B.Cu. Abweichung von der einseitigen Bestückungsvorgabe; bereits gefertigte Revision bleibt erhalten. |
 | Motorleiterbahnen schmaler als Richtwert | Je 0,5 mm an den Motorausgängen; V+-Netz mit 0,375 mm und 0,5 mm. Die Kurs-Checkliste nennt ca. 1 mm/A und ca. 1 A als Auslegungsziel. Belastbarkeit und Erwärmung sind noch nicht unter Motorlast geprüft. |
@@ -141,7 +141,7 @@ Die ursprünglichen KiCad-Dateien wurden für diese Dokumentationsüberarbeitung
 
 ## 6. Offene Arbeitsschritte
 
-- [ ] PC0 erneut messen und Lötstellen kontrollieren.
+- [ ] Bei weiterer Inbetriebnahme die Ursache der verbleibenden 2,9-V-Abweichung an PC0 und die langfristige Kontaktzuverlässigkeit überprüfen; die Wiederholungsmessung und der Tasterfunktionstest nach dem Nachlöten sind bereits abgeschlossen.
 - [ ] RS-Widerstandswerte R5/R6 am aufgebauten Roboter bestätigen und dokumentieren.
 - [ ] I²C-Buspegel prüfen, BMI323 ansprechen und Sensorwerte auslesen.
 - [ ] UART-RX testen.
