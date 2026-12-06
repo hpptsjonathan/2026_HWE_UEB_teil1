@@ -49,7 +49,7 @@ Der Roboter verwendet zwei unabhängig ansteuerbare Gleichstrommotoren, drei Kon
 | --- | --- |
 | Spannungsversorgung | J2 führt die Eingangsspannung V+ und GND zu. U4 (LM317) erzeugt die nominelle 3,3-V-Logikversorgung. R2 = 240 Ω und R3 = 390 Ω bilden den Einstellspannungsteiler; bei 5,001 V Eingang wurden 3,306 V am Ausgang gemessen. Die Motorbrücken liegen am V+-Netz. |
 | Mikrocontroller | U1, tatsächlich ATmega328PB im TQFP-32-Gehäuse. Interner RC-Oszillator mit nominell 8 MHz, durch CKDIV8 auf 1 MHz geteilt. Reset-Pull-up R4 = 10 kΩ. Die Abweichung vom geplanten ATmega328P-A ist in Abschnitt 4 erläutert. |
-| Motorsteuerung | U2 und U3 (Toshiba TB67H450AFNG) sind Vollbrücken zur Richtungs- und PWM-Ansteuerung. Links: PD5/PD6 (OC0B/OC0A), rechts: PB1/PB2 (OC1A/OC1B). VREF ist mit 3,3 V verbunden; R6 bzw. R5 verbinden RS mit GND. Die tatsächlichen RS-Widerstandswerte und damit die Strombegrenzung sind noch zu bestätigen. Je Treiber sind 100 nF und 100 µF an der Motorversorgung vorgesehen. |
+| Motorsteuerung | U2 und U3 (Toshiba TB67H450AFNG) sind Vollbrücken zur Richtungs- und PWM-Ansteuerung. Links: PD5/PD6 (OC0B/OC0A), rechts: PB1/PB2 (OC1A/OC1B). VREF ist mit 3,3 V verbunden. Für die Strombegrenzung sind R6 (links) und R5 (rechts) als axiale THT-Shunts zwischen RS und GND vorgesehen (DIN0207, Rastermaß 7,62 mm). Nach aktuellem Kenntnisstand des Teams wurden die Widerstände noch nicht dimensioniert; die tatsächliche Bestückung ist nicht bestätigt. Die Dimensionierung erfolgt vor der Motorinbetriebnahme anhand des zulässigen Motorstroms, des Treiberdatenblatts und der Leiterbahnbelastbarkeit. Je Treiber sind 100 nF und 100 µF an der Motorversorgung vorgesehen. |
 | Sensorik | IC1 (Bosch BMI323), I²C über PC4/SDA und PC5/SCL (TWI0). R7/R8 = 4,7 kΩ als Bus-Pull-ups. CSB liegt auf 3,3 V, SDO auf GND. Die I²C-Kommunikation ist noch nicht geprüft. |
 | Kontakttaster | SW1/SW2/SW3 verbinden PC0/PC1/PC2 beim Drücken mit GND. Die Firmware aktiviert interne Pull-ups, sodass die Eingänge ungedrückt HIGH und gedrückt LOW sind. |
 | Schnittstellen | ISP (J1), UART (J5), SPI/Funk (J6), I²C-OLED (J7). Die Anschlüsse für Funk und Display sind Erweiterungsmöglichkeiten, keine bereits verifizierten Funktionen. |
@@ -159,7 +159,7 @@ Die ursprünglichen KiCad-Dateien wurden für diese Dokumentationsüberarbeitung
 ## 6. Offene Arbeitsschritte
 
 - [ ] Bei weiterer Inbetriebnahme die Ursache der verbleibenden 2,9-V-Abweichung an PC0 und die langfristige Kontaktzuverlässigkeit überprüfen; die Wiederholungsmessung und der Tasterfunktionstest nach dem Nachlöten sind bereits abgeschlossen.
-- [ ] RS-Widerstandswerte R5/R6 am aufgebauten Roboter bestätigen und dokumentieren.
+- [ ] Vor der Motorinbetriebnahme R5/R6 auf Bestückung kontrollieren, Shunt-Widerstände und Belastbarkeit dimensionieren, gegebenenfalls bestücken und tatsächliche Werte dokumentieren.
 - [ ] I²C-Buspegel prüfen, BMI323 ansprechen und Sensorwerte auslesen.
 - [ ] UART-RX testen.
 - [ ] Beide Motorbrücken und Versorgung unter Last prüfen.
