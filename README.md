@@ -134,7 +134,7 @@ Grundlage: [Semiversus – Checkliste Schaltplan](https://www.semiversus.com/hwe
 | Beschriftung der Stecker | Erfüllt: Versorgung, Motoren und Schnittstellen beschriftet |
 | Einseitige SMD-Bestückung | Abweichung: SMD-Bauteile auf beiden Seiten |
 | 6 mm Randbereich für Rahmen | Rahmen montiert; geometrische Einhaltung des 6-mm-Randbereichs nicht separat nachgemessen |
-| ERC / DRC | In früherer Projektdokumentation als durchgeführt vermerkt; Commit `948da7b` dokumentiert ERC-Korrekturen. Aktuelle Prüfberichte liegen nicht vor, daher kein neuer fehlerfreier Prüflauf bestätigt. |
+| ERC / DRC | Erfüllt: Beide Prüfungen wurden laut Bestätigung des Projektteams vor der Fertigung fehlerfrei abgeschlossen. Commit `948da7b` dokumentiert die ERC-Korrekturen. Separate Prüfberichte sind nicht hinterlegt; zur Abgabe wurde kein neuer Prüflauf durchgeführt. |
 | Schaltplan und Layout auf Abgabestand | Versionierte Dateien der gefertigten Revision vorhanden; MCU-Abweichung in Abschnitt 4.1 dokumentiert. Vollständige Einarbeitung sämtlicher individueller Lehrer-Rückmeldungen nicht separat überprüfbar. |
 
 Die ursprünglichen KiCad-Dateien wurden für diese Dokumentationsüberarbeitung nicht verändert. Schaltplan und Layout werden als historischer Stand der gefertigten Platine geführt, damit spätere Änderungen nicht mit der vorhandenen Hardware verwechselt werden.
@@ -147,7 +147,7 @@ Die ursprünglichen KiCad-Dateien wurden für diese Dokumentationsüberarbeitung
 - [ ] UART-RX testen.
 - [ ] Beide Motorbrücken und Versorgung unter Last prüfen.
 - [ ] Firmware für die vollständige Roboterfunktion entwickeln und validieren (Teil 2).
-- [ ] Aktuelle ERC-/DRC-Prüfberichte sowie gegebenenfalls noch offene individuelle Lehrer-Rückmeldungen ergänzen.
+- [ ] Gegebenenfalls noch offene individuelle Lehrer-Rückmeldungen ergänzen. Die ursprünglichen ERC-/DRC-Prüfungen waren laut Projektteam fehlerfrei; separate Prüfberichte können bei Bedarf ergänzt werden.
 
 ## 7. Quellen
 
