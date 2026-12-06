@@ -10,6 +10,23 @@
 
 ## 1. Abgabedateien
 
+### Eigene Projektwebsite und QR-Code
+
+**[Schaltplan der Roboterplatine online öffnen](https://hwe-schaltplan-jh-lm-20261021.spicysugar3.chatgpt.site/)**
+
+Die eigens für dieses Projekt erstellte Website dient als digitaler Schaltplan und Anschlussübersicht. Über den auf der Platine aufgedruckten QR-Code mit der Beschriftung „SCHALTPLAN“ gelangt man direkt zur Website. Dadurch können der Schaltplan und die Pinbelegungen auch am aufgebauten Roboter ohne KiCad schnell nachgeschlagen werden.
+
+| Online-Unterlage | Inhalt |
+| --- | --- |
+| [Projektwebsite](https://hwe-schaltplan-jh-lm-20261021.spicysugar3.chatgpt.site/) | Schaltplanansicht, Anschlussbelegung J1 bis J7 und Hinweise zu V+ und Motorausgängen |
+| [Schaltplan als PDF](https://hwe-schaltplan-jh-lm-20261021.spicysugar3.chatgpt.site/Schaltplan.pdf) | PDF-Ansicht für Anzeige und Ausdruck |
+| [Schaltplan als Bild](https://hwe-schaltplan-jh-lm-20261021.spicysugar3.chatgpt.site/Schaltplan.png) | Vollständige Schaltplanansicht im PNG-Format |
+| [Interaktive Stückliste (iBOM)](https://hwe-schaltplan-jh-lm-20261021.spicysugar3.chatgpt.site/bom/ibom.html) | Online-Bauteilübersicht |
+
+Die Website war bei der Überprüfung am 06.12.2026 erreichbar (HTTP 200). Sie bezeichnet ihre Schaltung als Layout v3, Stand 21.10.2026. Die Anschlussübersicht stimmt mit den in dieser README dokumentierten J1–J7-Belegungen überein. Die verlinkten PDF-, PNG- und iBOM-Dateien wurden nicht separat auf Übereinstimmung mit der endgültigen Revision geprüft. Maßgeblich für die Hardwareabgabe sind die versionierten KiCad-Dateien und die unten dokumentierten Abweichungen der gefertigten Hardware, insbesondere der tatsächlich verbaute ATmega328PB.
+
+### Versionierte Projektdateien
+
 | Datei / Unterlage | Inhalt |
 | --- | --- |
 | **[Schaltplan (.kicad_sch)](HWE_Teil1_Hosp_Mathies_kicad/HWE_UEB_TEIL1_JH_LM.kicad_sch)** | Elektrischer Aufbau der gefertigten Hardware |
@@ -22,7 +39,7 @@
 | **[Ausführliche Inbetriebnahmedokumentation](docs/261206_Inbetriebnahme_Hosp.md)** | Chronologische Messprotokolle, Fehlersuche, Programmierung und Prüfergebnisse |
 | [UART-Messnachweis](docs/images/261203_UART_Protocol_Analyzer_Hosp.png) | WaveForms Protocol Analyzer |
 
-Zum Öffnen der Hardwaredateien den gesamten KiCad-Projektordner inklusive lokaler Bibliotheken herunterladen und die Projektdatei in KiCad 10.0 öffnen. Die bisherige [Online-Schaltplanansicht](https://hwe-schaltplan-jh-lm-20261021.spicysugar3.chatgpt.site/) ist zusätzlich als Ziel des QR-Codes auf dem PCB hinterlegt. Maßgeblich für die Abgabe sind die versionierten KiCad-Dateien; die aktuelle Erreichbarkeit der Online-Ansicht konnte nicht bestätigt werden.
+Zum Öffnen der Hardwaredateien den gesamten KiCad-Projektordner inklusive lokaler Bibliotheken herunterladen und die Projektdatei in KiCad 10.0 öffnen.
 
 ## 2. Beschreibung der Schaltung
 
@@ -151,6 +168,7 @@ Die ursprünglichen KiCad-Dateien wurden für diese Dokumentationsüberarbeitung
 
 ## 7. Quellen
 
+- [Eigene Projektwebsite – Schaltplan und Anschlussbelegung](https://hwe-schaltplan-jh-lm-20261021.spicysugar3.chatgpt.site/)
 - [Semiversus – Hardwareentwicklung Teil 1 & Teil 2](https://www.semiversus.com/hwe/teil1_und_teil2/uebersicht.html)
 - [Microchip AT15007 – Pin-Funktionsunterschiede ATmega328P/ATmega328PB](https://onlinedocs.microchip.com/oxy/GUID-CBDC1838-0100-4F26-A45A-134958193C3B-en-US-4/GUID-6BC8A676-2600-40D5-8552-5A9F6B50C7DF.html)
 - [Eigene Inbetriebnahmemessungen vom 26.11. und 03.12.2026](docs/261206_Inbetriebnahme_Hosp.md)
